@@ -2,21 +2,48 @@
   "name": "plataforma-estudos-dev",
   "version": "1.0.0",
   "description": "Bem-vindos ao projeto oficial da nossa Software House! Este ecossistema está sendo desenvolvido para organizar trilhas de estudo, compartilhar recursos e fortalecer o portfólio de todos os membros.",
-  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"No tests yet\" && exit 0"
-    },
+    "dev": "echo \"Setup complete. Run apps individually.\" && exit 0",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "build": "npm run build --workspaces --if-present",
+    "start": "npm run start --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
+    "test": "echo \"Tests coming soon\" && exit 0",
+    "type-check": "tsc --noEmit"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/SoftwareHouse-Fortaleza/plataforma-estudos-dev.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "keywords": [
+    "education",
+    "developer-platform",
+    "learning-paths",
+    "software-house"
+  ],
+  "author": "SoftwareHouse-Fortaleza",
+  "license": "MIT",
   "bugs": {
     "url": "https://github.com/SoftwareHouse-Fortaleza/plataforma-estudos-dev/issues"
   },
-  "homepage": "https://github.com/SoftwareHouse-Fortaleza/plataforma-estudos-dev#readme"
+  "homepage": "https://github.com/SoftwareHouse-Fortaleza/plataforma-estudos-dev#readme",
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react": "^7.37.3",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0"
+  }
 }
-
